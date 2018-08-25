@@ -25,8 +25,7 @@ Add required user to docker group:
 create a new Dockerfile:
 
     FROM centos:centos6
-    RUN yum install -y httpd
-    RUN yum install -y php
+    RUN yum install -y httpd php
     ADD test /var/www/html
     EXPOSE 80
     # to test
@@ -71,6 +70,8 @@ Log into bash shell of a specific image: (Get the image ID by running the comman
 
 docker rmi <Image>
 
+### Committing changes to image: (to test)
+    docker commit <image id> my_web/my_app:latest
 
 Tried these commands, but none of them worked? (Work in progress)
 
