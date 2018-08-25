@@ -1,12 +1,14 @@
 Welcome to the docker-setup-instructions wiki!
 
-Install docker:
+### Install docker:
 
     sudo apt install docker.io
 
 Verify docker version:
 
     docker -v
+
+### Download & Create Images
 
 Run hello-world to confirm connection with docker hub:
 
