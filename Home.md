@@ -22,6 +22,15 @@ Add required user to docker group:
 
     sudo apt install docker-compose
 
+Create a new folder "test" and create a sample web page index.html inside it:
+
+    <html>
+            <head><h1>Test Page</h1>
+                    <title>Test Page</title>
+                    <body>Test page content....</body>
+    </html>
+
+
 create a new Dockerfile:
 
     FROM centos:centos6
