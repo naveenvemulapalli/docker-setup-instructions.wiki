@@ -41,11 +41,11 @@ create a new Dockerfile:
 
 Create new image (make sure you are in the directory where above Dockerfile exists):
 
-    docker build -t my_web:latest .
+    docker build -t my_web .
 
 Run the image:
 
-    docker run -d -P my_web:latest
+    docker run -d -P my_web
 
 Check the images running:
 
