@@ -31,9 +31,9 @@ create a new Dockerfile:
     # to test
     CMD service httpd start
 
-Create new image:
+Create new image (make sure you are in the directory where above Dockerfile exists):
 
-    docker build -t my_web
+    docker build -t my_web .
 
 Run the image:
 
