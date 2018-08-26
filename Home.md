@@ -26,21 +26,21 @@ create a new Dockerfile:
 
     FROM centos:centos6
     RUN yum install -y httpd php
-    ADD test /var/www/html
+    COPY test /var/www/html/test
     EXPOSE 80
-    ENTRYPOINT ["/usr/sbin/httpd", "-D", "FOREGROUND"]
+    ENTRYPOINT /usr/sbin/httpd -DFOREGROUND
 
 Create new image (make sure you are in the directory where above Dockerfile exists):
 
-    docker build -t my_web .
+    docker build -t my_web:latest .
 
 Run the image:
 
-        docker run -d -P --name latest my_web
+    docker run -d -P my_web:latest
 
 Check the images running:
 
-docker ps
+    docker ps
 
 Verify docker configuration:
 
@@ -67,7 +67,16 @@ Log into bash shell of a specific image: (Get the image ID by running the comman
 
 ### Remove an existing image:
 
-docker rmi <Image>
+First, run this command to see all images with their "image id":
+
+    docker images -a
+Then, delete selected image as follows:
+
+    docker rmi <ImageId>
+
+If it returns an error saying it is in use by stopped container etc. then delete using the force switch:
+
+    docker rmi -f <ImageId>
 
 ### Committing changes to image: (to test)
     docker commit <image id> my_web/my_app:latest
