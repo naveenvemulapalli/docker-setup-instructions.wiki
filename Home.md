@@ -28,8 +28,7 @@ create a new Dockerfile:
     RUN yum install -y httpd php
     ADD test /var/www/html
     EXPOSE 80
-    # to test
-    CMD service httpd start
+    ENTRYPOINT ["/usr/sbin/httpd", "-D", "FOREGROUND"]
 
 Create new image (make sure you are in the directory where above Dockerfile exists):
 
